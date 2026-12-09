@@ -1,0 +1,12 @@
+##mt = marker type
+##mc = marker colour
+##ms = marker size
+##mz = marker zorder (objects with higher zorder value are plotted over objects with lower zorder values)
+##tt = text
+##tc = text colour
+##ts = text size
+##tf = text font
+##tp = text position
+#chr    start   end     genome_id       tags
+Chr07C	6083695	6088771	Catimor2	mt:v;mc:red;ms:3;mz:2;tt:Car07C0316;tp:0.02;ts:8;tf:Cantarell;tc:black
+
