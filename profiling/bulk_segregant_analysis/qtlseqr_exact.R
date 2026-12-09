@@ -1,7 +1,6 @@
 
-#must open R session at /project/coffea_pangenome/
-#load the package
-#.libPaths( c( .libPaths(), "/project/coffea_pangenome/R_packages/4.4/") ) 
+#/project/coffea_pangenome/CLR/QTLseqr
+
 library("QTLseqr")
 #Set sample and file names
 HighBulk <- "R.5175"

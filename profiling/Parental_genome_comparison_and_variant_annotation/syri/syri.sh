@@ -6,6 +6,8 @@
 #SBATCH --mem=80Gb
 #SBATCH --partition=short  
 
+#/project/coffea_pangenome/CLR/Comparative_analysis/syri_zky/
+
 module load miniconda 
 module load minimap2
 module load samtools
