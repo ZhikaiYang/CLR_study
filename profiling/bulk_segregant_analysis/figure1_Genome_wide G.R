@@ -1,4 +1,4 @@
-
+#/project/coffea_pangenome/CLR/QTLseqr
 
 
 library(tidyverse)
