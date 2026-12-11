@@ -1,48 +1,412 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](http://www.gnu.org/licenses/gpl-3.0)
 
+# Coffee leaf rust resistance R-gene analysis
+
+This repository contains code used for the coffee leaf rust resistance R-gene analysis in Catimor2 and Moka.
+
+The main analyses include:
+
+- bulked segregant analysis, BSA;
+- parental genome comparison using SyRI;
+- variant-effect annotation using SnpEff;
+- candidate gene prioritization;
+- PCR marker discovery and primer design;
+- RGA enrichment analysis;
+- orthogroup inference;
+- synteny and Ka/Ks analysis.
+
+Most analysis scripts are in the `profiling/` folder.
+
+---
 
 ## Data
 
-#### Genotype ID
-- Genotype names lookup table: `data/BG_genotype_names.csv` 
- - (not needed, because the data files I provide just use the same genotype name, i.e. `GX_name` in the table)
- - TODO: need a master file (n_MM_name = 232, n_GX_name = 277, n_overlap_with_SNP_file_geno_name = 212)
- 
- - Population structure
-  - PCs: `data/hmp321_282_agpv4_maf005_miss03_pruned.eigenvec`
+### Supplementary data
 
-#### Genome-sequencing data
-- Whole genome sequencing data (n=271) of HapMap V3.2.1 (with imputation, AGPv4) obtained from the Panzea database https://www.panzea.org/genotypes (for more information : [Bukowski et. al., 2018](https://doi.org/10.1093/gigascience/gix134))
-- SNP data (20 million): ``
-- SNP data (50k SNPs): `largedata/Zhikai/sinfo_micobiome_geno.txt`
+The repository includes a supplementary data folder:
 
+```text
+data/supplementary/
+```
 
+Current supplementary file:
 
-#### Omics data
-- Microbiome (3626 ASVs): log relative abundance (`largedata/Zhikai/sinfo_micobiome_geno.txt`), count (`largedata/Zhikai/sinfo_micobiome_geno_count.txt`) (for more information : [Meier et. al., 2022](https://doi.org/10.7554/eLife.75790))
-  - Sample info: `data/sample_info_3626asvs.txt` 
-  - For information about N treatment level of each ceil_id corresponding to two rows with the same genotype
+```text
+data/supplementary/gene_impact_summary_catimor2_moka.txt
+```
 
+This file is used as a supplementary table in the paper.
 
-#### Phenomics data
-- UAV Phenotype: Canopy Coverage (`data/ppj220030-sup-0002-tables1.csv`), Vegetation Indices (`data/ppj220030-sup-0003-tables2.csv`) 
-  - (for more information: [Rodene et. al., 2022](https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/ppj2.20030))
+### Input data
 
+Large input files, such as genome assemblies, annotation files, sequencing data, BAM files, and VCF files, are not necessarily included in this repository.
 
-## Data Processing and Sharing:
+The analyses generally require files such as:
 
-`profiling/1.A.3_yanglab_data_sharing.Rmd`
+```text
+Catimor2 genome FASTA
+Catimor2 GFF3 annotation
+Catimor2 CDS FASTA
+Catimor2 protein FASTA
 
+Moka genome FASTA
+Moka GFF3 annotation
+Moka CDS FASTA
+Moka protein FASTA
 
-# Project Guideline
+bulk sequencing data or BAM files
+variant files
+RGAugury output files
+OrthoFinder output files
+MCScanX output files
+```
 
-- To guide group members having a better sense about the project layout, here we briefly introduce the specific purposes of the [dir system](https://jyanglab.github.io/2017-01-07-project/). The layout of dirs is based on the idea borrowed from [ProjectTemplate](http://projecttemplate.net/architecture.html).
+Please update file paths in each script before running.
 
-- The guideline for the collaborative [workflow](https://jyanglab.github.io/2017-01-10-project-using-github/).
+---
 
-- Check out progress and things [to-do](TODO.md) and throw ideas via the wiki page.
+## Analysis scripts
 
+All main analysis scripts are organized in:
+
+```text
+profiling/
+```
+
+The folders in `profiling/` correspond to the analysis sections of the paper.
+
+---
+
+### 1. Bulked segregant analysis
+
+Directory:
+
+```text
+profiling/Bulked segregant analysis/
+```
+
+Scripts:
+
+```text
+qtlseqr_exact.R
+figure1_Genome_wide G.R
+```
+
+Description:
+
+- `qtlseqr_exact.R` is the code to run BSA using QTLseqr.
+- `figure1_Genome_wide G.R` is the code to generate Figure 1.
+
+Output:
+
+```text
+Figure 1. Genome-wide BSA profiles identify a major coffee leaf rust resistance-associated locus on Chr07C.
+```
+
+---
+
+### 2. Parental genome comparison and variant annotation
+
+Directory:
+
+```text
+profiling/Parental genome comparison and variant annotation/
+```
+
+This directory contains two subfolders:
+
+```text
+syri/
+SnpEff/
+```
+
+---
+
+#### 2.1 SyRI
+
+Directory:
+
+```text
+profiling/Parental genome comparison and variant annotation/syri/
+```
+
+Files:
+
+```text
+syri.sh
+genomes.txt
+markers.bed
+tracks.txt
+```
+
+Description:
+
+- `syri.sh` is the code to run SyRI.
+- The SyRI analysis is based on the input/configuration files:
+  - `genomes.txt`
+  - `markers.bed`
+  - `tracks.txt`
+
+Purpose:
+
+- Compare parental genomes between Catimor2 and Moka.
+- Identify synteny and rearrangements.
+- Support candidate gene prioritization, especially around `Car07C0316`.
+
+---
+
+#### 2.2 SnpEff
+
+Directory:
+
+```text
+profiling/Parental genome comparison and variant annotation/SnpEff/
+```
+
+Script:
+
+```text
+snpeff.sh
+```
+
+Description:
+
+- `snpeff.sh` is used to annotate variant effects using SnpEff.
+
+Purpose:
+
+- Identify predicted variant effects.
+- Summarize high-impact and moderate-impact variants.
+- Support candidate gene prioritization.
+
+Related supplementary file:
+
+```text
+data/supplementary/gene_impact_summary_catimor2_moka.txt
+```
+
+---
+
+### 3. Candidate gene prioritization
+
+Directory:
+
+```text
+profiling/candidate gene prioritization/
+```
+
+Script:
+
+```text
+gene_summary.R
+```
+
+Description:
+
+- `gene_summary.R` is used to prioritize candidate genes using multiple criteria.
+- It is also used to create Figure 2.
+
+Output:
+
+```text
+Figure 2. Distribution of predicted RGA genes across chromosomes in Catimor2 and Moka.
+```
+
+Candidate gene of interest:
+
+```text
+Car07C0316
+```
+
+---
+
+### 4. PCR marker validation
+
+Directory:
+
+```text
+profiling/PCR marker validation/
+```
+
+Scripts:
+
+```text
+coffee_gene_variant_analysis.sh
+primer_design.sh
+```
+
+Description:
+
+- `coffee_gene_variant_analysis.sh` is used to identify variants suitable for marker design.
+- `primer_design.sh` is used to design primers for suitable variants.
+
+Purpose:
+
+- Identify variants near candidate gene regions.
+- Design primers for PCR marker validation.
+- Support validation of the Chr07C candidate region.
+
+---
+
+### 5. RGA enrichment analysis
+
+Directory:
+
+```text
+profiling/RGA enrichment analysis/
+```
+
+Script:
+
+```text
+enrichment.R
+```
+
+Description:
+
+- `enrichment.R` is the R code for RGA enrichment analysis.
+
+Purpose:
+
+- Test whether predicted R genes are enriched in BSA-significant regions.
+- Compare R genes and non-R genes inside and outside BSA regions.
+- Perform enrichment tests for the different BSA analysis methods.
+
+---
+
+### 6. Orthogroup inference
+
+Directory:
+
+```text
+profiling/Orthogroup inference/
+```
+
+Scripts:
+
+```text
+R_gene.sh
+plot_RGA_type_counts.R
+```
+
+Description:
+
+- `R_gene.sh` is the code for orthogroup inference.
+- `plot_RGA_type_counts.R` is the code to generate Figure 3 and Figure 4.
+
+Outputs:
+
+```text
+Figure 3. RGA type counts in Catimor2 and Moka.
+Figure 4. Orthogroup-level comparison of RGA copy number between Catimor2 and Moka.
+```
+
+Purpose:
+
+- Compare RGAugury-predicted R genes between Catimor2 and Moka.
+- Summarize RGA type counts.
+- Compare RGA copy number at the orthogroup level.
+- Analyze the orthogroup containing the candidate gene `Car07C0316`.
+
+---
+
+### 7. Synteny and Ka/Ks analysis
+
+Directory:
+
+```text
+profiling/Synteny and KaKs analysis/
+```
+
+Scripts:
+
+```text
+ortholog_gene_visualization.sh
+plot_kaks_results.R
+```
+
+Description:
+
+- `ortholog_gene_visualization.sh` is used to:
+  - run all-vs-all protein similarity searches using DIAMOND;
+  - infer syntenic blocks between Catimor2 and Moka using MCScanX;
+  - calculate Ka and Ks.
+- `plot_kaks_results.R` is used to create Figure 5.
+
+Output:
+
+```text
+Figure 5. Synteny-guided Ka/Ks analysis of selected RGA homologs.
+```
+
+Purpose:
+
+- Identify syntenic gene pairs between Catimor2 and Moka.
+- Classify candidate homolog pairs.
+- Calculate and visualize Ka/Ks values for selected RGA homologs.
+
+---
+
+## Main figures
+
+The scripts in this repository generate or support the following manuscript figures:
+
+```text
+Figure 1. Genome-wide BSA profiles identify a major coffee leaf rust resistance-associated locus on Chr07C.
+
+Figure 2. Distribution of predicted RGA genes across chromosomes in Catimor2 and Moka.
+
+Figure 3. RGA type counts in Catimor2 and Moka.
+
+Figure 4. Orthogroup-level comparison of RGA copy number between Catimor2 and Moka.
+
+Figure 5. Synteny-guided Ka/Ks analysis of selected RGA homologs.
+```
+
+---
+
+## Suggested workflow
+
+Recommended order to review or rerun the analyses:
+
+```text
+1. Bulked segregant analysis
+2. Parental genome comparison and variant annotation
+3. Candidate gene prioritization
+4. PCR marker validation
+5. RGA enrichment analysis
+6. Orthogroup inference
+7. Synteny and Ka/Ks analysis
+```
+
+Before running scripts, check and update:
+
+```text
+input file paths
+output file paths
+genome version
+annotation version
+gene ID format
+chromosome names
+software environment
+```
+
+---
+
+## Project guideline
+
+This repository is organized by analysis module.
+
+Each folder under `profiling/` corresponds to one major analysis section of the paper.
+
+The purpose of this organization is to make it clear which scripts generate which results, figures, and tables.
+
+Large files such as genome assemblies, BAM files, VCF files, and intermediate alignment files should generally not be committed to the repository unless necessary.
+
+---
 
 ## License
+
 This is an ongoing research project. It was intended for internal lab usage. It has not been extensively tested. Use at your own risk.
-It is a free and open source software, licensed under [GPLv3](LICENSE).
+
+It is free and open source software, licensed under [GPLv3](LICENSE).
