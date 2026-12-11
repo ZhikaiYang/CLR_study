@@ -39,27 +39,9 @@ This file is used as a supplementary table in the paper.
 
 ### Input data
 
-Large input files, such as genome assemblies, annotation files, sequencing data, BAM files, and VCF files, are not necessarily included in this repository.
+Large input files, such as genome assemblies, annotation files, sequencing data, BAM files, and VCF files, are not included in this repository, but can be found in the directory listed in code on Ceres Clusters.
 
 The analyses generally require files such as:
-
-```text
-Catimor2 genome FASTA
-Catimor2 GFF3 annotation
-Catimor2 CDS FASTA
-Catimor2 protein FASTA
-
-Moka genome FASTA
-Moka GFF3 annotation
-Moka CDS FASTA
-Moka protein FASTA
-
-bulk sequencing data or BAM files
-variant files
-RGAugury output files
-OrthoFinder output files
-MCScanX output files
-```
 
 Please update file paths in each script before running.
 
@@ -73,7 +55,7 @@ All main analysis scripts are organized in:
 profiling/
 ```
 
-The folders in `profiling/` correspond to the analysis sections of the paper.
+The folders in `profiling/` correspond to the Materials and methods sections of the paper.
 
 ---
 
@@ -82,7 +64,7 @@ The folders in `profiling/` correspond to the analysis sections of the paper.
 Directory:
 
 ```text
-profiling/Bulked segregant analysis/
+profiling/bulked_segregant_analysis/
 ```
 
 Scripts:
@@ -95,13 +77,8 @@ figure1_Genome_wide G.R
 Description:
 
 - `qtlseqr_exact.R` is the code to run BSA using QTLseqr.
-- `figure1_Genome_wide G.R` is the code to generate Figure 1.
+- `figure1_Genome_wide G.R` is the code to generate Figure 1 Genome-wide BSA profiles identify a major coffee leaf rust resistance-associated locus on Chr07C.
 
-Output:
-
-```text
-Figure 1. Genome-wide BSA profiles identify a major coffee leaf rust resistance-associated locus on Chr07C.
-```
 
 ---
 
@@ -110,7 +87,7 @@ Figure 1. Genome-wide BSA profiles identify a major coffee leaf rust resistance-
 Directory:
 
 ```text
-profiling/Parental genome comparison and variant annotation/
+profiling/Parental_genome_comparison_and_variant_annotation/
 ```
 
 This directory contains two subfolders:
@@ -127,7 +104,7 @@ SnpEff/
 Directory:
 
 ```text
-profiling/Parental genome comparison and variant annotation/syri/
+profiling/Parental_genome_comparison_and_variant_annotation/syri/
 ```
 
 Files:
@@ -160,7 +137,7 @@ Purpose:
 Directory:
 
 ```text
-profiling/Parental genome comparison and variant annotation/SnpEff/
+profiling/Parental_genome_comparison_and_variant_annotation/SnpEff/
 ```
 
 Script:
@@ -192,7 +169,7 @@ data/supplementary/gene_impact_summary_catimor2_moka.txt
 Directory:
 
 ```text
-profiling/candidate gene prioritization/
+profiling/candidate_gene_prioritization/
 ```
 
 Script:
@@ -204,19 +181,8 @@ gene_summary.R
 Description:
 
 - `gene_summary.R` is used to prioritize candidate genes using multiple criteria.
-- It is also used to create Figure 2.
+- It is also used to create Figure 2 Distribution of predicted RGA genes across chromosomes in Catimor2 and Moka.
 
-Output:
-
-```text
-Figure 2. Distribution of predicted RGA genes across chromosomes in Catimor2 and Moka.
-```
-
-Candidate gene of interest:
-
-```text
-Car07C0316
-```
 
 ---
 
@@ -225,7 +191,7 @@ Car07C0316
 Directory:
 
 ```text
-profiling/PCR marker validation/
+profiling/PCR_marker_validation/
 ```
 
 Scripts:
@@ -253,7 +219,7 @@ Purpose:
 Directory:
 
 ```text
-profiling/RGA enrichment analysis/
+profiling/RGA_enrichment_analysis/
 ```
 
 Script:
@@ -279,7 +245,7 @@ Purpose:
 Directory:
 
 ```text
-profiling/Orthogroup inference/
+profiling/Orthogroup_inference/
 ```
 
 Scripts:
@@ -292,14 +258,7 @@ plot_RGA_type_counts.R
 Description:
 
 - `R_gene.sh` is the code for orthogroup inference.
-- `plot_RGA_type_counts.R` is the code to generate Figure 3 and Figure 4.
-
-Outputs:
-
-```text
-Figure 3. RGA type counts in Catimor2 and Moka.
-Figure 4. Orthogroup-level comparison of RGA copy number between Catimor2 and Moka.
-```
+- `plot_RGA_type_counts.R` is the code to generate Figure 3. RGA type counts in Catimor2 and Moka and Figure 4 Orthogroup-level comparison of RGA copy number between Catimor2 and Moka.
 
 Purpose:
 
@@ -315,7 +274,7 @@ Purpose:
 Directory:
 
 ```text
-profiling/Synteny and KaKs analysis/
+profiling/Synteny_and_KaKs_analysis/
 ```
 
 Scripts:
@@ -331,13 +290,8 @@ Description:
   - run all-vs-all protein similarity searches using DIAMOND;
   - infer syntenic blocks between Catimor2 and Moka using MCScanX;
   - calculate Ka and Ks.
-- `plot_kaks_results.R` is used to create Figure 5.
+- `plot_kaks_results.R` is used to create Figure 5. Synteny-guided Ka/Ks analysis of selected RGA homologs.
 
-Output:
-
-```text
-Figure 5. Synteny-guided Ka/Ks analysis of selected RGA homologs.
-```
 
 Purpose:
 
@@ -396,8 +350,6 @@ software environment
 ## Project guideline
 
 This repository is organized by analysis module.
-
-Each folder under `profiling/` corresponds to one major analysis section of the paper.
 
 The purpose of this organization is to make it clear which scripts generate which results, figures, and tables.
 
