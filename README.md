@@ -30,7 +30,7 @@ data/supplementary/
 ```
 ## Supplementary table descriptions
 
-### Supplementary Table Sx. Common QTL regions in Catimor2-reference BSA analyses
+### Supplementary Table S1. Common QTL regions in Catimor2-reference BSA analyses
 
 File:
 
@@ -90,7 +90,7 @@ This interval showed strong support in both BSA pipelines, with maximum G' value
 
 ---
 
-### Supplementary Table Sy. Common QTL regions in Moka-reference BSA analyses
+### Supplementary Table S2. Common QTL regions in Moka-reference BSA analyses
 
 File:
 
@@ -112,7 +112,7 @@ The column meanings are the same as those described for `common_QTL_regions_bwa_
 
 ---
 
-### Supplementary Table Sz. Core genes in QTL intervals supported across Catimor2 and Moka references
+### Supplementary Table S3. Core genes in QTL intervals supported across Catimor2 and Moka references
 
 File:
 
@@ -153,7 +153,7 @@ This coordinate-independent comparison was used to identify genes supported by b
 | `variant_details` | Summary of predicted variant types and counts for the gene. |
 | `locus` | Arabidopsis locus hit, if available. |
 | `at_gene_id` | Arabidopsis gene model ID, if available. |
-| `pidnet` | Percent identity to the Arabidopsis homolog. This column name appears to be a misspelling of `pident`. |
+| `pidnet` | Percent identity to the Arabidopsis homolog. |
 | `evalue.y` | E-value for the Arabidopsis homolog hit. |
 | `bitscore.y` | Bit score for the Arabidopsis homolog hit. |
 | `Description` | Functional description of the Arabidopsis homolog. |
