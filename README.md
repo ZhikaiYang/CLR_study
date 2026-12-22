@@ -28,14 +28,171 @@ The repository includes a supplementary data folder:
 ```text
 data/supplementary/
 ```
+## Supplementary table descriptions
 
-Current supplementary file:
+### Supplementary Table Sx. Common QTL regions in Catimor2-reference BSA analyses
+
+File:
 
 ```text
-data/supplementary/gene_impact_summary_catimor2_moka.txt
+common_QTL_regions_bwa_vs_minimap2_catimor.csv
 ```
 
-This file is used as a supplementary table in the paper.
+This table reports overlapping BSA QTL intervals detected by the two Catimor2-reference analyses: `bwa_bcf_catimor` and `minimap2_bcf_catimor`. Each row represents one pairwise overlap between a QTL interval from the BWA+BCFtools Catimor2 analysis and a QTL interval from the minimap2+BCFtools Catimor2 analysis. This table was used to identify Catimor2-reference QTL regions that were robust to mapping strategy.
+
+The major shared Chr07C interval in the Catimor2-reference analyses spans:
+
+```text
+Chr07C:125,308-25,493,069
+```
+
+This interval showed strong support in both BSA pipelines, with maximum G' values of 22.77 and 22.31.
+
+#### Column descriptions
+
+| Column | Description |
+|---|---|
+| `CHROM` | Chromosome or scaffold containing the overlapping QTL interval. |
+| `overlap_start` | Start coordinate of the shared interval between the two QTLs. |
+| `overlap_end` | End coordinate of the shared interval between the two QTLs. |
+| `overlap_length` | Length of the shared interval in base pairs. |
+| `method1` | Name of the first BSA method, usually `bwa_bcf_catimor`. |
+| `qtl1` | QTL number from method1. |
+| `qtl1_id` | Unique QTL ID from method1. |
+| `qtl1_start` | Start coordinate of the method1 QTL interval. |
+| `qtl1_end` | End coordinate of the method1 QTL interval. |
+| `qtl1_length` | Length of the method1 QTL interval. |
+| `qtl1_nSNPs` | Number of SNPs in the method1 QTL interval. |
+| `qtl1_maxGprime` | Maximum G' value in the method1 QTL interval. |
+| `qtl1_posMaxGprime` | Position of the maximum G' value in the method1 QTL interval. |
+| `qtl1_peakDeltaSNP` | Peak delta SNP-index value in the method1 QTL interval. |
+| `qtl1_posPeakDeltaSNP` | Position of the peak delta SNP-index value in the method1 QTL interval. |
+| `method2` | Name of the second BSA method, usually `minimap2_bcf_catimor`. |
+| `qtl2` | QTL number from method2. |
+| `qtl2_id` | Unique QTL ID from method2. |
+| `qtl2_start` | Start coordinate of the method2 QTL interval. |
+| `qtl2_end` | End coordinate of the method2 QTL interval. |
+| `qtl2_length` | Length of the method2 QTL interval. |
+| `qtl2_nSNPs` | Number of SNPs in the method2 QTL interval. |
+| `qtl2_maxGprime` | Maximum G' value in the method2 QTL interval. |
+| `qtl2_posMaxGprime` | Position of the maximum G' value in the method2 QTL interval. |
+| `qtl2_peakDeltaSNP` | Peak delta SNP-index value in the method2 QTL interval. |
+| `qtl2_posPeakDeltaSNP` | Position of the peak delta SNP-index value in the method2 QTL interval. |
+| `overlap_fraction_qtl1` | Fraction of the method1 QTL interval covered by the shared interval. |
+| `overlap_fraction_qtl2` | Fraction of the method2 QTL interval covered by the shared interval. |
+| `peakGprime_distance` | Distance between the two maximum G' positions. |
+| `peakDeltaSNP_distance` | Distance between the two peak delta SNP-index positions. |
+| `qtl1_Gprime_peak_in_overlap` | Whether the method1 maximum G' position falls inside the shared interval. |
+| `qtl2_Gprime_peak_in_overlap` | Whether the method2 maximum G' position falls inside the shared interval. |
+| `both_Gprime_peaks_in_overlap` | Whether both methods have their maximum G' positions inside the shared interval. |
+| `max_Gprime_across_methods` | Higher of the two maximum G' values from the overlapping QTLs. |
+| `mean_maxGprime_two_methods` | Mean of the two maximum G' values from the overlapping QTLs. |
+
+---
+
+### Supplementary Table Sy. Common QTL regions in Moka-reference BSA analyses
+
+File:
+
+```text
+common_QTL_regions_bwa_vs_minimap2_moka.csv
+```
+
+This table reports overlapping BSA QTL intervals detected by the two Moka-reference analyses: `bwa_bcf_moka` and `minimap2_bcf_moka`. Each row represents one pairwise overlap between a QTL interval from the BWA+BCFtools Moka analysis and a QTL interval from the minimap2+BCFtools Moka analysis. Because both analyses use the Moka coordinate system, these intervals can be directly intersected. This table was used to identify Moka-reference QTL regions that were robust to mapping strategy.
+
+For Chr07C, three major shared intervals were identified:
+
+| Chromosome | Shared interval | Length | Mean maximum G' |
+|---|---:|---:|---:|
+| Chr07C | 31,165-2,171,534 | 2,140,370 bp | 16.88 |
+| Chr07C | 2,703,408-10,800,737 | 8,097,330 bp | 18.24 |
+| Chr07C | 15,657,428-23,476,110 | 7,818,683 bp | 22.70 |
+
+The column meanings are the same as those described for `common_QTL_regions_bwa_vs_minimap2_catimor.csv`, except that method1 and method2 refer to the Moka-reference BSA analyses.
+
+---
+
+### Supplementary Table Sz. Core genes in QTL intervals supported across Catimor2 and Moka references
+
+File:
+
+```text
+core_genes_in_qtl.txt
+```
+
+This table reports cross-reference gene pairs connecting candidate genes in Catimor2-reference QTL intervals to homologous or best-hit genes in Moka-reference QTL intervals. Because Catimor2 and Moka genome coordinates are not directly comparable, genes within QTL intervals were compared using sequence similarity rather than direct coordinate overlap. The table contains 647 gene pairs.
+
+In this table:
+
+```text
+q_gene = Catimor2 query gene ID
+s_gene = corresponding Moka subject or hit gene ID
+```
+
+This coordinate-independent comparison was used to identify genes supported by both reference-based BSA analyses, including R genes, genes with high-impact variants, differentially expressed genes, and genes with Arabidopsis disease-resistance-related annotations.
+
+#### Column descriptions
+
+| Column | Description |
+|---|---|
+| `q_gene` | Query gene ID from Catimor2. |
+| `q_chrom` | Chromosome of the Catimor2 query gene. |
+| `q_start` | Start coordinate of the Catimor2 query gene. |
+| `q_end` | End coordinate of the Catimor2 query gene. |
+| `s_gene` | Subject or hit gene ID from Moka. |
+| `s_chrom` | Chromosome of the Moka subject gene. |
+| `s_start` | Start coordinate of the Moka subject gene. |
+| `s_end` | End coordinate of the Moka subject gene. |
+| `pident` | Percent sequence identity between the Catimor2 query gene and Moka subject gene from BLAST. |
+| `evalue.x` | BLAST E-value for the Catimor2-Moka gene comparison. |
+| `bitscore.x` | BLAST bit score for the Catimor2-Moka gene comparison. |
+| `chr` | Chromosome of the Catimor2 gene used for merged annotation. |
+| `start...3` | Catimor2 gene start coordinate from the merged annotation table. |
+| `end...4` | Catimor2 gene end coordinate from the merged annotation table. |
+| `highest_impact` | Highest predicted variant impact for the gene based on SnpEff annotation. |
+| `variant_details` | Summary of predicted variant types and counts for the gene. |
+| `locus` | Arabidopsis locus hit, if available. |
+| `at_gene_id` | Arabidopsis gene model ID, if available. |
+| `pidnet` | Percent identity to the Arabidopsis homolog. This column name appears to be a misspelling of `pident`. |
+| `evalue.y` | E-value for the Arabidopsis homolog hit. |
+| `bitscore.y` | Bit score for the Arabidopsis homolog hit. |
+| `Description` | Functional description of the Arabidopsis homolog. |
+| `Other Name(Type)` | Alternative names or gene family information for the Arabidopsis homolog. |
+| `Keywords` | Functional keywords or Gene Ontology-related terms from the Arabidopsis annotation. |
+| `CHROM` | Chromosome of the BSA QTL containing the Catimor2 query gene. |
+| `qtl` | QTL ID containing the Catimor2 query gene. |
+| `start...17` | Start coordinate of the QTL interval. |
+| `end...18` | End coordinate of the QTL interval. |
+| `length` | Length of the QTL interval. |
+| `nSNPs` | Number of SNPs in the QTL interval. |
+| `avgSNPs_Mb` | Average SNP density per Mb in the QTL interval. |
+| `peakDeltaSNP` | Peak delta SNP-index value in the QTL interval. |
+| `posPeakDeltaSNP` | Position of the peak delta SNP-index value. |
+| `avgDeltaSNP` | Average delta SNP-index value in the QTL interval. |
+| `maxGprime` | Maximum G' value in the QTL interval. |
+| `posMaxGprime` | Position of the maximum G' value. |
+| `meanGprime` | Mean G' value across the QTL interval. |
+| `sdGprime` | Standard deviation of G' values in the QTL interval. |
+| `AUCaT` | Area under curve above threshold or related QTL summary statistic from QTLseqr output. |
+| `meanPval` | Mean P-value across the QTL interval. |
+| `meanQval` | Mean Q-value across the QTL interval. |
+| `arabidopsis_hit_count` | Number of Arabidopsis homolog hits or related annotation hits. |
+| `r_gene` | Whether the Catimor2 gene is annotated as an R gene/RGA. |
+| `DE` | Whether the gene showed differential expression evidence. |
+| `Introgressed` | Whether the gene was annotated as introgressed or located in an introgressed region. |
+
+#### Important note
+
+Catimor2 and Moka coordinates are not directly interchangeable. Therefore, `core_genes_in_qtl.txt` should be interpreted as a sequence-similarity-based cross-reference of QTL genes, not as a direct coordinate-level intersection between assemblies.
+
+One key example is:
+
+```text
+q_gene = Car07C0316
+s_gene = Car07C0246
+```
+
+`Car07C0316` is located in the Catimor2 Chr07C QTL interval, is annotated as an R gene, is differentially expressed, has high-impact variants including two frameshift variants, and has an Arabidopsis homolog annotated as a disease resistance protein of the CC-NBS-LRR class.
 
 ### Input data
 
